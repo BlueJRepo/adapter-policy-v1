@@ -1,0 +1,41 @@
+# "org" ensures this Service is used with the correct Serverless Framework Access Key.
+org: bluej
+# "app" enables Serverless Framework Dashboard features and sharing them with other Services.
+app: adapter-policy-v1
+# "service" is the name of this project. This will also be added to your AWS resource names.
+service: adapter-policy-v1
+
+provider:
+  name: aws
+  runtime: nodejs26.x
+  region: ap-southeast-2
+
+  # Uncomment to easily set up a custom domain. Read the docs for more details:
+  # https://www.serverless.com/framework/docs/providers/aws/guide/domains
+  # domain: api.example.com
+
+#Run 
+#%>npm install serverless-offline --save-dev
+#%>npx serverless offline start
+plugins:
+  - serverless-offline
+
+custom:
+  serverless-offline:
+    httpPort: 8080   
+
+
+functions:
+  overduePolicies:
+    handler: handler.overduePolicies
+    events:
+      - httpApi:
+          path: /api/overduepolicies
+          method: get
+
+  persistPolicies:
+    handler: handler.persistPolicies
+    events:
+      - httpApi:
+          path: /api/persistpolicies
+          method: post
