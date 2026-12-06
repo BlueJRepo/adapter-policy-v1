@@ -3,7 +3,7 @@ exports.overduePolicies = async (event) => {
   return {
     statusCode: 200,
     body: JSON.stringify({
-      message: "getOverdudePolicies function executed successfully!",
+      message: "getOverduePolicies function executed successfully!",
     }),
   };
 };
