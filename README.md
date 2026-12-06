@@ -1,16 +1,16 @@
 # Serverless Framework Node HTTP API on AWS
 
-This template deploys an HTTP API on AWS Lambda and API Gateway with Node.js. Endpoints `GET /overdudepolicies` and `POST /persistpolicies` returns a JSON message. Start here when you want an HTTP endpoint and no database.
+This template deploys an HTTP API on AWS Lambda and API Gateway with Node.js. Endpoints `GET /overduepolicies` and `POST /persistpolicies` returns a JSON message. Start here when you want an HTTP endpoint and no database.
 
 ## What it deploys
 
-- An API Gateway HTTP API with routes, `GET /overdudepolicies` and `POST /persistpolicies`
-- A Lambda function, `overdudePolicies` and `persistPolicies` that answers the routes.
+- An API Gateway HTTP API with routes, `GET /overduepolicies` and `POST /persistpolicies`
+- A Lambda function, `overduePolicies` and `persistPolicies` that answers the routes.
 - An IAM role for the function and a CloudWatch Logs log group for its logs.
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) 24.
+- [Node.js](https://nodejs.org/) 26.
 - The Serverless Framework CLI: `npm i -g serverless`. See [Getting started](https://www.serverless.com/framework/docs/getting-started).
 - An AWS account, with credentials configured on your machine. See [AWS credentials](https://www.serverless.com/framework/docs/providers/aws/guide/credentials).
 - A Serverless account, or a license key in `SERVERLESS_LICENSE_KEY`. The CLI asks you to sign in the first time you run it.
@@ -33,7 +33,7 @@ Deploying "adapter-policy-v1-http-api" to stage "dev" (ap-southeast-2)
 endpoint: GET - https://xxxxxxxxxx.execute-api.ap-southeast-2.amazonaws.com/
 
 functions:
-  overdudePolicies: adapter-policy-v1-dev-overdudePolicies (2.8 kB)
+  overduePolicies: adapter-policy-v1-dev-overduePolicies (2.8 kB)
   persistPolicies: adapter-policy-v1-dev-persistPolicies (2.8 kB)
 ```
 
@@ -59,11 +59,11 @@ The functions answer with status 200 and this body:
 
 ```yaml
 functions:
-  overdudePolicies:
-    handler: handler.overdudePolicies
+  overduePolicies:
+    handler: handler.overduePolicies
     events:
       - httpApi:
-          path: /api/overdudePolicies
+          path: /api/overduePolicies
           method: get
   persistPolicies:
     handler: handler.persistPolicies
@@ -76,7 +76,7 @@ functions:
 `handler.js` returns the status code and a JSON body:
 
 ```javascript
-exports.overdudePolicies = async (event) => {
+exports.overduePolicies = async (event) => {
   return {
     statusCode: 200,
     body: JSON.stringify({
