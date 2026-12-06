@@ -16,6 +16,7 @@ provider:
 
 #Run 
 #%>npm install serverless-offline --save-dev
+#%>npm install
 #%>npx serverless offline start
 plugins:
   - serverless-offline
